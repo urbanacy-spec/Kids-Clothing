@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Mini & Kidi</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--gap-lg);
+            margin-top: var(--gap-md);
+        }
+
+        .checkout-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: var(--gap-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-card {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .payment-card:hover,
+        .payment-card.active {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .payment-card input {
+            margin: 0;
+        }
+
+        .order-summary-sidebar {
+            background: #fefefe;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: var(--gap-md);
+            height: fit-content;
+        }
+
+        .checkout-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .checkout-item img {
+            width: 60px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .checkout-item-info {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .checkout-item-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary-sidebar {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="container py-2">
+        <div class="logo">MINI & KIDI</div>
+    </header>
+
+    <main class="container">
+        <div class="checkout-layout">
+            <div class="checkout-form">
+                <form id="order-form" onsubmit="handlePlaceOrder(event)">
+                    <div class="form-section">
+                        <h2>Contact Information</h2>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="e.g. 0300 1234567" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Shipping Address</h2>
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="First Name" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Last Name</label>
+                                <input type="text" placeholder="Last Name" required>
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Address</label>
+                                <input type="text" placeholder="House #, Street, Area" required>
+                            </div>
+                            <div class="input-group">
+                                <label>City</label>
+                                <select required>
+                                    <option value="">Select City</option>
+                                    <option>Lahore</option>
+                                    <option>Karachi</option>
+                                    <option>Islamabad</option>
+                                    <option>Faisalabad</option>
+                                    <option>Rawalpindi</option>
+                                    <option>Multan</option>
+                                    <option>Gujranwala</option>
+                                    <option>Peshawar</option>
+                                    <option>Quetta</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Postal Code (Optional)</label>
+                                <input type="text" placeholder="Postal Code">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Payment Method</h2>
+                        <div class="payment-options">
+                            <div class="payment-card active">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div>
+                                    <strong>Cash on Delivery (COD)</strong>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Pay when you receive the
+                                        order.</p>
+                                </div>
+                            </div>
+                            <div class="payment-card">
+                                <input type="radio" name="payment" value="bank">
+                                <div>
+                                    <strong>Bank Transfer / Wallets</strong>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">After order, share
+                                        screenshot on WhatsApp.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 18px; font-size: 1.1rem;">Complete Order</button>
+                    <p style="text-align: center; font-size: 0.8rem; margin-top: 15px; color: var(--text-muted);">🔒
+                        Secure 256-bit encrypted checkout.</p>
+                </form>
+            </div>
+
+            <div class="order-summary-sidebar">
+                <h3>Order Summary</h3>
+                <div id="checkout-items" class="mt-2">
+                    <!-- Items injected -->
+                </div>
+                <div class="summary-row mt-2">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">Rs. 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="summary-shipping">Rs. 200</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Grand Total</span>
+                    <span id="summary-total">Rs. 0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('minikidi-cart')) || [];
+            if (cart.length === 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const products = [
+                { id: 1, name: "Premium Cotton Set - Sky Blue", price: 2450, image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=200" },
+                { id: 2, name: "Floral Summer Frock", price: 1850, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&q=80&w=200" }
+            ];
+
+            let subtotal = 0;
+            const itemContainer = document.getElementById('checkout-items');
+            itemContainer.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id) || products[0];
+                subtotal += product.price * item.quantity;
+                return `
+                    <div class="checkout-item">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="checkout-item-info">
+                            <h4>${product.name}</h4>
+                            <p>Qty: ${item.quantity} | Rs. ${(product.price * item.quantity).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const shipping = subtotal >= 3000 ? 0 : 200;
+            document.getElementById('summary-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+            document.getElementById('summary-shipping').textContent = shipping === 0 ? 'FREE' : `Rs. ${shipping}`;
+            document.getElementById('summary-total').textContent = `Rs. ${(subtotal + shipping).toLocaleString()}`;
+        });
+
+        function handlePlaceOrder(e) {
+            e.preventDefault();
+            localStorage.removeItem('minikidi-cart');
+            alert('🎉 Order placed successfully! You will receive a confirmation call soon.');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

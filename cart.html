@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Mini & Kidi</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: var(--gap-lg);
+            margin-top: var(--gap-md);
+        }
+
+        .cart-items {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: var(--gap-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            aspect-ratio: 4/5;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+            width: fit-content;
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+
+        .remove-btn {
+            color: var(--sale-red);
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .cart-summary {
+            background: var(--accent);
+            border-radius: var(--radius);
+            padding: var(--gap-md);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .summary-total {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding-top: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        #empty-cart-msg {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        @media (max-width: 992px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header-root"></header>
+
+    <main class="container py-4">
+        <h1>Your Shopping Cart</h1>
+
+        <div id="empty-cart-msg" style="display: none;">
+            <p>Your cart is empty.</p>
+            <a href="collections.html" class="btn btn-primary mt-2">Start Shopping</a>
+        </div>
+
+        <div class="cart-layout" id="cart-content">
+            <div class="cart-items" id="cart-items-list">
+                <!-- Items injected here -->
+            </div>
+
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row mt-2">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="cart-shipping">Rs. 200</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="cart-total">Rs. 0</span>
+                </div>
+                <a href="checkout.html" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Proceed to
+                    Checkout</a>
+                <p style="font-size: 0.75rem; text-align: center; color: var(--text-muted); margin-top: 10px;">🚚 Free
+                    shipping over Rs. 3,000</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Specific Cart Page Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+        });
+
+        function renderCartPage() {
+            const cart = JSON.parse(localStorage.getItem('minikidi-cart')) || [];
+            const container = document.getElementById('cart-items-list');
+            const content = document.getElementById('cart-layout');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+
+            if (cart.length === 0) {
+                if (content) content.style.display = 'none';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+
+            // Mock product data for lookup (in real app, fetch from DB)
+            const products = [
+                { id: 1, name: "Premium Cotton Set - Sky Blue", price: 2450, image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=200" },
+                { id: 2, name: "Floral Summer Frock", price: 1850, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&q=80&w=200" },
+                { id: 3, name: "Boys Football Tee & Shorts", price: 1550, image: "https://images.unsplash.com/photo-1533512930330-4ac257c86793?auto=format&fit=crop&q=80&w=200" },
+                { id: 4, name: "Denim Overall - Soft Wash", price: 2950, image: "https://images.unsplash.com/photo-1519457431-7551afb6a45b?auto=format&fit=crop&q=80&w=200" }
+            ];
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id);
+                if (!product) return '';
+                subtotal += product.price * item.quantity;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <h3>${product.name}</h3>
+                            <div class="cart-item-price">Rs. ${product.price.toLocaleString()}</div>
+                            <div class="quantity-control">
+                                <span onclick="updateQty(${item.id}, -1)" style="cursor:pointer">-</span>
+                                <span>${item.quantity}</span>
+                                <span onclick="updateQty(${item.id}, 1)" style="cursor:pointer">+</span>
+                            </div>
+                            <span class="remove-btn" onclick="removeFromCart(${item.id})">Remove</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const shipping = subtotal >= 3000 ? 0 : 200;
+            document.getElementById('cart-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : `Rs. ${shipping}`;
+            document.getElementById('cart-total').textContent = `Rs. ${(subtotal + shipping).toLocaleString()}`;
+        }
+
+        function updateQty(id, delta) {
+            let cart = JSON.parse(localStorage.getItem('minikidi-cart')) || [];
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                localStorage.setItem('minikidi-cart', JSON.stringify(cart));
+                renderCartPage();
+            }
+        }
+
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('minikidi-cart')) || [];
+            cart = cart.filter(i => i.id !== id);
+            localStorage.setItem('minikidi-cart', JSON.stringify(cart));
+            renderCartPage();
+        }
+    </script>
+</body>
+
+</html>

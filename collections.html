@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Mini & Kidi</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .collection-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: var(--gap-md);
+            margin-top: var(--gap-md);
+        }
+
+        .filters {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .collection-header {
+            margin-bottom: var(--gap-md);
+        }
+
+        .collection-desc {
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .collection-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                display: none;
+            }
+
+            /* Mobile filter button would toggle this */
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header-root"></header>
+
+    <main class="container">
+        <div class="collection-header">
+            <h1 id="collection-title">Shop All Collections</h1>
+            <p class="collection-desc">Discover our range of premium kidswear, from playful sets to everyday basics.
+                Crafted for comfort and style, our clothes are perfect for children aged 2-10.</p>
+        </div>
+
+        <div class="collection-layout">
+            <aside class="filters">
+                <div class="filter-group">
+                    <h4>Categories</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox"> Sets</li>
+                        <li><input type="checkbox"> Frocks</li>
+                        <li><input type="checkbox"> Bottoms</li>
+                        <li><input type="checkbox"> Football Tees</li>
+                    </ul>
+                </div>
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox"> Under Rs. 1,500</li>
+                        <li><input type="checkbox"> Rs. 1,500 - Rs. 3,000</li>
+                        <li><input type="checkbox"> Over Rs. 3,000</li>
+                    </ul>
+                </div>
+                <div class="filter-group">
+                    <h4>Size</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox"> 2-3 Years</li>
+                        <li><input type="checkbox"> 4-5 Years</li>
+                        <li><input type="checkbox"> 6-7 Years</li>
+                        <li><input type="checkbox"> 8-9 Years</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="collection-products">
+                <div class="product-grid" id="collection-grid">
+                    <!-- Products will be injected here via scripts/main.js -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>
